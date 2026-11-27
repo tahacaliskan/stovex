@@ -1,0 +1,4 @@
+Bu klasordeki yazi tipleri SIL Open Font License 1.1 ile lisanslidir (https://openfontlicense.org).
+
+Archivo - Copyright The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+JetBrains Mono - Copyright The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)

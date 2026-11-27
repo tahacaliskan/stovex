@@ -1,0 +1,51 @@
+# STOVEX
+
+> STOVEX; bakkal, market, kırtasiye ve hırdavat gibi dükkânlar için stok, veresiye defteri, hızlı satış, kasa ve kâr takibi programıdır. İnternet kesilse de satış yapar. Windows için indirin, 3 gün ücretsiz deneyin.
+
+- Site: https://tahacaliskan.github.io/stovex/
+- Windows kurulum dosyası (son sürüm): https://github.com/tahacaliskan/stovex/releases/latest/download/STOVEX-Kurulum.exe
+- Sürüm: 1.0.0
+- İşletim sistemi: Windows 10 ve 11
+- Dil: Türkçe
+- Deneme: 3 gün ücretsiz, kart bilgisi istenmez. Devamı için süreli anahtar kodu gerekir.
+- STOVEX resmî fatura, e-fatura ya da e-arşiv belgesi düzenlemez.
+
+## Özellikler
+
+- Hızlı satış ekranı: barkod okuyucu, kamera ya da ürün adıyla; nakit, kart, havale ve parçalı ödeme
+- Veresiye defteri: müşteri borcu, tahsilat, ekstre, gecikme süresine göre döküm, WhatsApp hatırlatması
+- Stok: kritik stok uyarısı, stok sayımı, ilk giren ilk çıkar maliyetiyle kâr
+- Kasa: açılış ve kapanış sayımı, kasa hareketleri, tarih aralığına göre satış ve kâr raporu
+- Çevrimdışı satış: internet kesilince Windows uygulaması satışa devam eder, bağlantı gelince gönderir (en fazla 7 gün)
+- Çalışan hesapları: sahip, yönetici, kasiyer; kasiyer alış fiyatını ve kârı görmez
+- Excel'den ürün yükleme, Excel'e aktarma, PDF fiş ve ekstre, iade ve iptal, alış ve tedarikçi takibi
+
+## Sık sorulanlar
+
+### İnternet kesilirse satış yapabilir miyim?
+
+Evet. Windows uygulaması bağlantı kesilince çevrimdışı satış ekranına geçer; satışlar bilgisayarda sıraya girer ve bağlantı gelince kendiliğinden gönderilir. Çevrimdışı çalışma en fazla 7 gün sürer. Çevrimdışıyken yalnızca satış yapılır; ürün ekleme, iade ve raporlar için internet gerekir.
+
+### Kayıtlarım nerede duruyor? Bilgisayarım bozulursa ne olur?
+
+Kayıtlarınız bilgisayarınızda değil, STOVEX sunucusunda durur. Bilgisayarınız bozulsa da başka bir bilgisayara uygulamayı kurup aynı hesapla kaldığınız yerden devam edersiniz.
+
+### STOVEX fatura ya da e-fatura keser mi?
+
+Hayır. STOVEX bir ön muhasebe ve satış takip programıdır; resmî fatura, e-fatura ya da e-arşiv düzenlemez. Yazdırdığı belge bilgi amaçlı satış fişidir ve üzerinde “Mali değeri yoktur” yazar.
+
+### Barkod okuyucum yok. Kullanabilir miyim?
+
+Evet. Ürünü adını yazarak ya da listeden dokunarak sepete eklersiniz. Dilerseniz USB barkod okuyucu takabilir ya da telefonunuzun kamerasıyla okutabilirsiniz.
+
+### Çalışanlarım da kullanabilir mi?
+
+Evet. Her çalışana ayrı kullanıcı adı ve şifre verirsiniz. Kasiyer satış yapar ve tahsilat alır; alış fiyatını, kârı ve ayarları göremez, iade ve iptal yapamaz. Yöneticiye daha geniş yetki verebilirsiniz.
+
+### 3 günlük deneme bitince kayıtlarım silinir mi?
+
+Hayır. Süre bitince kayıtlarınız durur ve görüntülenebilir; yalnızca yeni satış ve kayıt yapamazsınız. Anahtar kodunu girdiğiniz anda kaldığınız yerden devam edersiniz.
+
+### Kurarken Windows “bilinmeyen yayıncı” uyarısı verdi. Ne yapmalıyım?
+
+Kurulum dosyası henüz dijital imza taşımadığı için Windows ilk çalıştırmada mavi bir uyarı penceresi gösterebilir. “Ek bilgi” yazısına, ardından “Yine de çalıştır” düğmesine basın. Dosyayı yalnızca bu sitedeki düğmeden indirin.
