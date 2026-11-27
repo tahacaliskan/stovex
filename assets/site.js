@@ -4,32 +4,51 @@
   const d = document;
   const $ = (s, r = d) => r.querySelector(s), $$ = (s, r = d) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const buDosya = d.currentScript && d.currentScript.src;
   const tl = k => '₺' + (k / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   /* ---------- üst çubuk */
   const hdr = $('[data-hdr]');
   const dock = $('[data-dock]');
   const hero = $('.hero');
-  const onScroll = () => {
+  // Ölçüler kaydırma sırasında değil, yalnızca boyut değişince okunur; kaydırma başına en çok bir kez çizilir.
+  let heroH = 0, sayfaH = 0, bekliyor = false;
+  const olc = () => { heroH = hero ? hero.offsetHeight : 0; sayfaH = d.documentElement.scrollHeight; };
+  const ciz = () => {
+    bekliyor = false;
     const y = scrollY;
     hdr && hdr.classList.toggle('is-solid', y > 24);
     // Telefon: giriş bölümü geçilince indirme düğmesi alta sabitlenir; sayfa sonundaki kapanışta gizlenir.
-    if (dock && hero) {
-      const son = d.documentElement.scrollHeight - innerHeight - 520;
-      dock.classList.toggle('is-on', y > hero.offsetHeight - 120 && y < son);
-    }
+    if (dock && hero) dock.classList.toggle('is-on', y > heroH - 120 && y < sayfaH - innerHeight - 520);
   };
+  const onScroll = () => { if (!bekliyor) { bekliyor = true; requestAnimationFrame(ciz); } };
   addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  addEventListener('resize', () => { olc(); onScroll(); }, { passive: true });
+  addEventListener('load', () => { olc(); onScroll(); });
+  if ('ResizeObserver' in window) new ResizeObserver(() => { olc(); onScroll(); }).observe(d.body);
+  olc(); ciz();
 
-  /* ---------- görünürken beliren bölümler */
-  const rv = $$('.rv');
+  /* ---------- görünürken beliren bölümler (.rv tek blok, .rvs çocukları sırayla) */
+  const rv = $$('.rv,.rvs');
   if (reduce || !('IntersectionObserver' in window)) rv.forEach(el => el.classList.add('is-in'));
   else {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }), { rootMargin: '0px 0px -11% 0px', threshold: 0.06 });
     rv.forEach(el => io.observe(el));
+  }
+
+  /* ---------- yumuşak tekerlek kaydırması: yalnızca fareli masaüstünde; dokunmatikte tarayıcının kendi kaydırması kalır */
+  const fare = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const tasarruf = navigator.connection && navigator.connection.saveData;
+  if (fare && !reduce && !tasarruf && buDosya) {
+    const s = d.createElement('script');
+    s.src = new URL('lenis.min.js', buDosya).href;
+    s.onload = () => {
+      if (!window.Lenis) return;
+      window.__lenis = new window.Lenis({ lerp: 0.11, wheelMultiplier: 0.95, autoRaf: true, anchors: true });
+    };
+    d.head.append(s);
   }
 
   /* ---------- canlı satış ekranı */
