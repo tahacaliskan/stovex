@@ -2,7 +2,7 @@
 
 > STOVEX; bakkal, market, kırtasiye ve hırdavat gibi dükkânlar için stok, veresiye defteri, hızlı satış, kasa ve kâr takibi programıdır. İnternet kesilse de satış yapar. Windows için indirin, 3 gün ücretsiz deneyin.
 
-- Site: https://tahacaliskan.github.io/stovex/
+- Site: https://stovex.app/
 - Windows kurulum dosyası (son sürüm): https://github.com/tahacaliskan/stovex/releases/latest/download/STOVEX-Kurulum.exe
 - Sürüm: 1.0.0
 - İşletim sistemi: Windows 10 ve 11

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tahacaliskan.github.io/stovex/sitemap.xml
+Sitemap: https://stovex.app/sitemap.xml
